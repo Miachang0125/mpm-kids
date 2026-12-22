@@ -12,7 +12,12 @@
     'practice-03': ['練習卷/IMG_7405 2.jpeg', '練習卷/IMG_7406 2.jpeg'],
     'practice-04': ['練習卷/IMG_7407 2.jpeg', '練習卷/IMG_7408 2.jpeg'],
     'practice-05': ['練習卷/IMG_7409 2.jpeg', '練習卷/IMG_7410 2.jpeg'],
-    'practice-06': ['練習卷/IMG_7412 2.jpeg', '練習卷/IMG_7413 2.jpeg']
+    'practice-06': ['練習卷/IMG_7412 2.jpeg', '練習卷/IMG_7413 2.jpeg'],
+    'practice-07': ['練習卷/單元7.1.jpeg', '練習卷/單元7.2.jpeg'],
+    'practice-08': ['練習卷/單元8.1.jpeg', '練習卷/單元8.2.jpeg'],
+    'practice-09': ['練習卷/單元9.1.jpeg', '練習卷/單元9.2.jpeg'],
+    'practice-10': ['練習卷/單元10.1.jpeg', '練習卷/單元10.2.jpeg'],
+    'practice-11': ['練習卷/單元11.1.jpeg', '練習卷/單元11.2.peg.jpeg']
   };
 
   var TYPE_LABELS = {
@@ -185,10 +190,11 @@
 
     if (type === 'choice') {
       var mark = q.mark === '✗' ? '✗' : '✓';
+      var ansSet = Array.isArray(q.answers) ? q.answers : [q.answer];
       var grid = document.createElement('div');
       grid.className = 'opt-grid';
       (q.options || []).forEach(function (opt) {
-        var isAns = opt.id === q.answer;
+        var isAns = ansSet.indexOf(opt.id) >= 0;
         var optEl = document.createElement('div');
         optEl.className = 'opt-card' + (isAns ? ' is-answer' : '');
         if (opt.svg) {
@@ -325,14 +331,37 @@
     }
 
     if (type === 'drag-match') {
-      var mBar = document.createElement('div');
-      mBar.className = 'ans-banner';
-      var pairs = (q.targets || []).map(function (t) {
+      var dMatchGrid = document.createElement('div');
+      dMatchGrid.className = 'opt-grid';
+      (q.targets || []).forEach(function (t) {
         var found = (q.items || []).find(function (i) { return i.id === t.accept; });
-        return (t.label || t.id) + ' → ' + (found ? found.label : t.accept);
+        var optEl = document.createElement('div');
+        optEl.className = 'opt-card is-answer';
+        if (t.svg) {
+          var ts = document.createElement('div');
+          ts.className = 'opt-svg';
+          ts.innerHTML = t.svg;
+          optEl.appendChild(ts);
+        }
+        if (t.label) {
+          var tl = document.createElement('div');
+          tl.className = 'opt-label';
+          tl.textContent = t.label;
+          optEl.appendChild(tl);
+        }
+        var pill = document.createElement('span');
+        pill.className = 'ans-pill';
+        pill.textContent = '→ ' + (found ? (found.label || found.id) : t.accept);
+        optEl.appendChild(pill);
+        if (found && found.svg) {
+          var fs = document.createElement('div');
+          fs.className = 'opt-svg';
+          fs.innerHTML = found.svg;
+          optEl.appendChild(fs);
+        }
+        dMatchGrid.appendChild(optEl);
       });
-      mBar.textContent = '✓ 標準配對：' + pairs.join(' ｜ ');
-      card.appendChild(mBar);
+      card.appendChild(dMatchGrid);
       return;
     }
 

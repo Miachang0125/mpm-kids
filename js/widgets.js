@@ -4,6 +4,9 @@
   function renderChoice(container, q, callbacks) {
     var mark = q.mark === '✗' ? '✗' : '✓';
     var isCross = mark === '✗';
+    var isMulti = Array.isArray(q.answers) && q.answers.length > 0;
+    var requiredIds = isMulti ? q.answers.slice() : [q.answer];
+    var foundIds = {};
     var solved = false;
 
     if (q.sceneSvg) {
@@ -14,7 +17,7 @@
     }
 
     var grid = document.createElement('div');
-    var countClass = q.options.length === 4 ? ' cols-4' : q.options.length === 3 ? ' cols-3' : '';
+    var countClass = q.options.length === 5 ? ' cols-5' : q.options.length === 4 ? ' cols-4' : q.options.length === 3 ? ' cols-3' : '';
     grid.className = 'options-grid' + countClass;
 
     q.options.forEach(function (opt) {
@@ -48,19 +51,25 @@
       btn.appendChild(box);
 
       btn.addEventListener('click', function () {
-        if (solved) return;
+        if (solved || foundIds[opt.id]) return;
         window.MPMAudio.playTap();
-        if (opt.id === q.answer) {
-          solved = true;
+        if (requiredIds.indexOf(opt.id) >= 0) {
+          foundIds[opt.id] = true;
           btn.classList.add(isCross ? 'is-correct-cross' : 'is-correct');
           box.textContent = mark;
           box.classList.add(isCross ? 'stamped-cross' : 'stamped-check');
-          callbacks.onCorrect();
+          var doneCount = Object.keys(foundIds).length;
+          if (doneCount >= requiredIds.length) {
+            solved = true;
+            callbacks.onCorrect();
+          } else {
+            callbacks.onInfo('答對 ' + doneCount + ' 個！再找另一個一樣的喔！');
+          }
         } else {
           btn.classList.remove('is-wrong');
           void btn.offsetWidth;
           btn.classList.add('is-wrong');
-          callbacks.onWrong('再試試看喔！');
+          callbacks.onWrong(isMulti ? '再仔細看看哪兩個一樣喔！' : '再試試看喔！');
         }
       });
 
@@ -285,6 +294,18 @@
     var wrap = document.createElement('div');
     wrap.className = 'drag-layout';
 
+    if (q.sceneSvg) {
+      var scene = document.createElement('div');
+      scene.className = 'scene-svg-box';
+      scene.innerHTML = q.sceneSvg;
+      wrap.appendChild(scene);
+    }
+
+    var guide = document.createElement('div');
+    guide.className = 'rank-guide-pill';
+    guide.textContent = q.guideText || '👇 先點下面的圖，再點上面格子配對！';
+    wrap.appendChild(guide);
+
     var slotRow = document.createElement('div');
     slotRow.className = 'drag-row';
 
@@ -297,18 +318,31 @@
       var allRight = q.targets.every(function (t) { return placements[t.id] === t.accept; });
       if (allRight) {
         solved = true;
+        guide.textContent = '🎉 全部配對成功！';
+        guide.classList.add('done');
+        q.targets.forEach(function (t) {
+          slotEls[t.id].classList.add('is-correct');
+        });
         callbacks.onCorrect();
       } else {
         callbacks.onWrong('再配配看喔！');
-        placements = {};
         q.targets.forEach(function (t) {
-          slotEls[t.id].classList.remove('filled');
-          var badge = slotEls[t.id].querySelector('.slot-val');
-          if (badge) badge.textContent = '?';
+          if (placements[t.id] !== t.accept) {
+            slotEls[t.id].classList.add('is-wrong');
+          }
         });
-        q.items.forEach(function (item) {
-          chipEls[item.id].style.opacity = '1';
-        });
+        setTimeout(function () {
+          if (solved) return;
+          placements = {};
+          q.targets.forEach(function (t) {
+            slotEls[t.id].classList.remove('filled', 'is-wrong');
+            var badge = slotEls[t.id].querySelector('.slot-val');
+            if (badge) badge.innerHTML = '?';
+          });
+          q.items.forEach(function (item) {
+            chipEls[item.id].style.opacity = '1';
+          });
+        }, 680);
       }
     }
 
@@ -320,10 +354,18 @@
       var slot = slotEls[targetId];
       slot.classList.add('filled');
       var val = slot.querySelector('.slot-val');
-      if (val) val.textContent = item.label;
+      if (val) {
+        if (item.svg) {
+          val.innerHTML = item.svg + (item.label ? '<span>' + item.label + '</span>' : '');
+        } else {
+          val.textContent = item.label || item.id;
+        }
+      }
       selectedChipId = null;
       Object.keys(chipEls).forEach(function (id) {
         chipEls[id].classList.remove('selected');
+        var isUsed = Object.keys(placements).some(function (tid) { return placements[tid] === id; });
+        chipEls[id].style.opacity = isUsed ? '0.45' : '1';
       });
       Object.keys(slotEls).forEach(function (id) {
         slotEls[id].classList.remove('ready');
@@ -336,7 +378,7 @@
       slot.type = 'button';
       slot.className = 'drag-slot';
       slot.setAttribute('data-target-id', t.id);
-      slot.innerHTML = (t.svg || '') + '<div>' + (t.label || '') + '</div><div class="slot-val">?</div>';
+      slot.innerHTML = (t.svg || '') + (t.label ? '<div class="slot-label">' + t.label + '</div>' : '') + '<div class="slot-val">?</div>';
       slot.addEventListener('click', function () {
         if (selectedChipId) {
           window.MPMAudio.playTap();
@@ -350,8 +392,12 @@
     (q.items || []).forEach(function (item) {
       var chip = document.createElement('button');
       chip.type = 'button';
-      chip.className = 'drag-chip';
-      chip.textContent = item.label;
+      chip.className = 'drag-chip' + (item.svg ? ' has-svg' : '');
+      if (item.svg) {
+        chip.innerHTML = item.svg + (item.label ? '<span>' + item.label + '</span>' : '');
+      } else {
+        chip.textContent = item.label || item.id;
+      }
 
       chip.addEventListener('click', function () {
         if (solved) return;
