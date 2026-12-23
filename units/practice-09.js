@@ -76,109 +76,36 @@
     return html;
   }
 
-  function svgFerrisWheel() {
-    var vals = ['3', '?', '6', '2', '8', '4', '1', '7'];
-    var cx = 212;
-    var cy = 96;
-    var r = 64;
-    var html = '<svg viewBox="0 0 400 185" xmlns="http://www.w3.org/2000/svg">';
-    html += '<rect x="4" y="4" width="392" height="177" rx="22" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="3"/>';
-    html += svgMissingHeader('1～8?');
-    html += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#0284c7" stroke-width="4"/>';
-    html += '<path d="M174 176 L212 96 L250 176" fill="none" stroke="#475569" stroke-width="5"/>';
-    for (var i = 0; i < 8; i++) {
-      var ang = -Math.PI * 0.75 + i * Math.PI / 4;
-      var x = cx + r * Math.cos(ang);
-      var y = cy + r * Math.sin(ang);
-      var isQ = vals[i] === '?';
-      html += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '" stroke="#0284c7" stroke-width="2.5"/>';
-      html += '<circle cx="' + x + '" cy="' + y + '" r="19" fill="' + (isQ ? '#fef08a' : '#ffffff') + '" stroke="' + (isQ ? '#ea580c' : '#0369a1') + '" stroke-width="3"/>';
-      html += '<text x="' + x + '" y="' + (y + 7) + '" text-anchor="middle" font-size="18" font-weight="900" fill="' + (isQ ? '#ea580c' : '#0c4a6e') + '">' + vals[i] + '</text>';
-    }
-    html += '</svg>';
-    return html;
+  function imgTag(file, alt, cls) {
+    return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="assets/day09/' + file + '" alt="' + alt + '" draggable="false" />';
   }
 
-  function svgBooks() {
-    var vals = ['3', '9', '4', '2', '6', '1', '10', '?', '8', '5'];
-    var colors = ['#fca5a5', '#fdba74', '#fde047', '#86efac', '#7dd3fc', '#c4b5fd', '#f9a8d4', '#fef08a', '#93c5fd', '#a7f3d0'];
-    var html = '<svg viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg">';
-    html += '<rect x="4" y="4" width="412" height="177" rx="22" fill="#fffaf0" stroke="#e6d5b8" stroke-width="3"/>';
-    html += svgMissingHeader('1～10?');
-    for (var i = 0; i < vals.length; i++) {
-      var x = 22 + i * 38;
-      var isQ = vals[i] === '?';
-      html += '<rect x="' + x + '" y="62" width="33" height="100" rx="6" fill="' + colors[i] + '" stroke="' + (isQ ? '#ea580c' : '#3c3228') + '" stroke-width="' + (isQ ? 4 : 2.5) + '"/>';
-      html += '<text x="' + (x + 16.5) + '" y="120" text-anchor="middle" font-size="18" font-weight="900" fill="' + (isQ ? '#ea580c' : '#1f2937') + '">' + vals[i] + '</text>';
-    }
-    html += '</svg>';
-    return html;
+  function buildBalloonsExample() {
+    return '<div class="day09-example-wrap">' +
+      '<span class="day09-example-range">1～5?</span>' +
+      imgTag('balloons-example.png', '氣球例題 3, 1, 5, 4, ?') +
+      '<span class="day09-example-arrow">→</span>' +
+      '<span class="day09-example-ans">？ ＝ 2</span>' +
+    '</div>';
   }
 
-  function svgBalloon() {
-    var vals = ['9', '4', '7', '5', '8'];
-    var colors = ['#93c5fd', '#fca5a5', '#fde047', '#86efac', '#c4b5fd'];
-    var html = '<svg viewBox="0 0 400 185" xmlns="http://www.w3.org/2000/svg">';
-    html += '<rect x="4" y="4" width="392" height="177" rx="22" fill="#e0f2fe" stroke="#bae6fd" stroke-width="3"/>';
-    html += svgMissingHeader('4～9?');
-    html += '<rect x="174" y="142" width="52" height="28" rx="6" fill="#d9a066" stroke="#5c3410" stroke-width="3"/>';
-    html += '<line x1="184" y1="142" x2="174" y2="122" stroke="#5c3410" stroke-width="2.5"/>';
-    html += '<line x1="216" y1="142" x2="226" y2="122" stroke="#5c3410" stroke-width="2.5"/>';
-    for (var i = 0; i < vals.length; i++) {
-      var x = 138 + i * 31;
-      html += '<ellipse cx="' + (x + 14) + '" cy="78" rx="20" ry="52" fill="' + colors[i] + '" stroke="#3c3228" stroke-width="2.5"/>';
-      html += '<text x="' + (x + 14) + '" y="86" text-anchor="middle" font-size="22" font-weight="900" fill="#1f2937">' + vals[i] + '</text>';
-    }
-    html += '</svg>';
-    return html;
+  function buildHotAirExample() {
+    return '<div class="day09-example-wrap">' +
+      '<span class="day09-example-range">1～5?</span>' +
+      imgTag('balloon-example.png', '熱氣球例題 1, 3, 2, 5 籃子 4') +
+      '<span class="day09-example-arrow">→</span>' +
+      '<span class="day09-example-ans">籃子 ＝ 4</span>' +
+    '</div>';
   }
 
-  function svgLadybugs() {
-    var bugs = [
-      { x: 112, y: 82, v: '2' }, { x: 204, y: 72, v: '7' }, { x: 296, y: 82, v: '8' },
-      { x: 144, y: 138, v: '3' }, { x: 236, y: 138, v: '5' }, { x: 328, y: 138, v: '4' }
-    ];
-    var html = '<svg viewBox="0 0 400 185" xmlns="http://www.w3.org/2000/svg">';
-    html += '<rect x="4" y="4" width="392" height="177" rx="22" fill="#ecfdf5" stroke="#86efac" stroke-width="3"/>';
-    html += svgMissingHeader('1～10?');
-    bugs.forEach(function (b) {
-      html += '<circle cx="' + b.x + '" cy="' + (b.y - 22) + '" r="8" fill="#1f2937"/>';
-      html += '<ellipse cx="' + b.x + '" cy="' + b.y + '" rx="24" ry="22" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>';
-      html += '<circle cx="' + b.x + '" cy="' + b.y + '" r="14" fill="#ffffff"/>';
-      html += '<text x="' + b.x + '" y="' + (b.y + 7) + '" text-anchor="middle" font-size="20" font-weight="900" fill="#1f2937">' + b.v + '</text>';
-    });
-    html += '</svg>';
-    return html;
-  }
-
-  function svgMini3x3(vals) {
-    var html = '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">';
-    for (var r = 0; r < 3; r++) {
-      for (var c = 0; c < 3; c++) {
-        var x = 3 + c * 30;
-        var y = 3 + r * 30;
-        html += '<rect x="' + x + '" y="' + y + '" width="30" height="30" fill="#ffffff" stroke="#3c3228" stroke-width="2.5"/>';
-        html += '<text x="' + (x + 15) + '" y="' + (y + 21) + '" text-anchor="middle" font-size="16" font-weight="900" fill="#1f2937">' + vals[r * 3 + c] + '</text>';
-      }
-    }
-    html += '</svg>';
-    return html;
-  }
-
-  function svgFingerChip(n) {
-    var dots = '';
-    var emoji = n === 3 ? '3️⃣' : n === 4 ? '4️⃣' : n === 7 ? '7️⃣' : '8️⃣';
-    var hands = n === 3 ? '✋' : '';
-    // Draw crystal clear dots + bold number so 5yo can count easily!
-    for (var i = 0; i < n; i++) {
-      var col = i % 5;
-      var row = Math.floor(i / 5);
-      dots += '<circle cx="' + (14 + col * 13) + '" cy="' + (42 + row * 12) + '" r="4.5" fill="#ea580c"/>';
-    }
-    return '<svg viewBox="0 0 80 62" xmlns="http://www.w3.org/2000/svg">' +
-      '<text x="40" y="28" text-anchor="middle" font-size="24" font-weight="900" fill="#1f2937">' + n + '</text>' +
-      dots + hands.slice(0, 0) + emoji.slice(0, 0) +
-      '</svg>';
+  function buildGridExample() {
+    return '<div class="day09-grid-example">' +
+      '<span class="day09-example-range">1～10?</span>' +
+      imgTag('grid-yellow.png', '黃色九宮格 1,2,7,9,3,6,5,4,10', 'day09-grid-img') +
+      '<span class="day09-example-arrow">→</span>' +
+      imgTag('fingers-8.png', '8根手指', 'day09-finger-img') +
+      '<span class="day09-example-ans">缺 8</span>' +
+    '</div>';
   }
 
   window.MPM.registerUnit({
@@ -258,30 +185,32 @@
         questions: [
           {
             id: 'p2-q1', type: 'numpad', maxDigits: 1,
+            exampleSvg: buildBalloonsExample(),
             prompt: '1～8：摩天輪少了哪個數字？',
-            speakText: '摩天輪上有 1 到 8，問號是誰？',
-            svg: svgFerrisWheel(),
+            speakText: '摩天輪上有 1 到 8，問號少了哪一個數字？',
+            svg: imgTag('ferris-wheel.png', '1到8摩天輪找缺數'),
             answer: '5'
           },
           {
             id: 'p2-q2', type: 'numpad', maxDigits: 2,
-            prompt: '1～10：書本少了哪個數字？',
-            speakText: '書本排了 1 到 10，問號是幾號？',
-            svg: svgBooks(),
+            prompt: '1～10：書架少了哪個數字？',
+            speakText: '彩色書架排了 1 到 10，問號是幾號書？',
+            svg: imgTag('bookshelf.png', '1到10彩色書架找缺數'),
             answer: '7'
           },
           {
             id: 'p2-q3', type: 'numpad', maxDigits: 1,
+            exampleSvg: buildHotAirExample(),
             prompt: '4～9：熱氣球少了哪個數字？',
-            speakText: '熱氣球上有 4 到 9，少了哪一個數字？',
-            svg: svgBalloon(),
+            speakText: '熱氣球上有 4 到 9，籃子裡少了哪一個數字？',
+            svg: imgTag('balloon-4to9.png', '4到9熱氣球找缺數'),
             answer: '6'
           },
           {
             id: 'p2-q4', type: 'seq-fill',
             prompt: '1～10：瓢蟲少了哪 4 個？（由小到大）',
-            speakText: '瓢蟲有 1 到 10，少了四個數字，請從小到大填好！',
-            sceneSvg: svgLadybugs(),
+            speakText: '瓢蟲上有 1 到 10，少了四個數字，請從小到大填進四個格子裡！',
+            sceneSvg: imgTag('ladybugs.png', '1到10瓢蟲找缺數', 'day09-ladybug-img'),
             keypad: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
             items: [
               { blankId: 'a', answer: '1' },
@@ -292,20 +221,19 @@
           },
           {
             id: 'p2-q5', type: 'drag-match',
-            prompt: '1～10：找出每個九宮格少的數字！',
-            speakText: '找出每個格子裡 1 到 10 少了哪個數字，點數字配對。',
-            guideText: '👇 先點數字卡，再點上面缺少的格子！',
+            prompt: '1～10：九宮格少了哪個數字？配對手指！',
+            speakText: '看每個九宮格少了 1 到 10 的哪一個數字，黃色格子缺 8 連到 8 根手指，幫藍色、綠色、粉紅格子配對正確的手指！',
+            sceneSvg: buildGridExample(),
+            guideText: '👇 先點下面手指圖，再點上面九宮格配對！',
             targets: [
-              { id: 'g1', label: '少 ?', svg: svgMini3x3(['1', '2', '7', '9', '3', '6', '5', '4', '10']), accept: 'n8' },
-              { id: 'g2', label: '少 ?', svg: svgMini3x3(['1', '4', '2', '6', '5', '8', '9', '7', '10']), accept: 'n3' },
-              { id: 'g3', label: '少 ?', svg: svgMini3x3(['1', '2', '7', '6', '10', '8', '3', '5', '9']), accept: 'n4' },
-              { id: 'g4', label: '少 ?', svg: svgMini3x3(['10', '4', '3', '8', '9', '5', '1', '6', '2']), accept: 'n7' }
+              { id: 'blue', label: '藍格', svg: imgTag('grid-blue.png', '藍色九宮格', 'day09-grid-img'), accept: 'n3' },
+              { id: 'green', label: '綠格', svg: imgTag('grid-green.png', '綠色九宮格', 'day09-grid-img'), accept: 'n4' },
+              { id: 'pink', label: '粉格', svg: imgTag('grid-pink.png', '粉紅九宮格', 'day09-grid-img'), accept: 'n7' }
             ],
             items: [
-              { id: 'n3', label: '3', svg: svgFingerChip(3) },
-              { id: 'n4', label: '4', svg: svgFingerChip(4) },
-              { id: 'n7', label: '7', svg: svgFingerChip(7) },
-              { id: 'n8', label: '8', svg: svgFingerChip(8) }
+              { id: 'n4', label: '4 根手指', svg: imgTag('fingers-4.png', '4根手指', 'day09-finger-img') },
+              { id: 'n3', label: '3 根手指', svg: imgTag('fingers-3.png', '3根手指', 'day09-finger-img') },
+              { id: 'n7', label: '7 根手指', svg: imgTag('fingers-7.png', '7根手指', 'day09-finger-img') }
             ]
           }
         ]

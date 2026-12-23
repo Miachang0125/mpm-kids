@@ -312,10 +312,16 @@
         var chip = document.createElement('span');
         if (item.blankId) {
           chip.className = 'seq-chip is-blank-ans';
-          chip.innerHTML = (item.label ? '<span class="seq-chip-lbl">' + item.label + '</span>' : '') + '<span>' + String(item.answer) + '</span>';
+          chip.innerHTML =
+            (item.badgeSvg ? '<span class="seq-chip-svg">' + item.badgeSvg + '</span>' : (item.label ? '<span class="seq-chip-lbl">' + item.label + '</span>' : '')) +
+            '<span>' + String(item.answer) + '</span>';
         } else {
           chip.className = 'seq-chip';
-          chip.textContent = item.text || '';
+          if (item.badgeSvg) {
+            chip.innerHTML = '<span class="seq-chip-svg">' + item.badgeSvg + '</span><span>' + (item.text || '') + '</span>';
+          } else {
+            chip.textContent = item.text || '';
+          }
         }
         seqWrap.appendChild(chip);
       });

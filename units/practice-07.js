@@ -21,162 +21,102 @@
     return html;
   }
 
-  function svgAnimalFace(kind) {
-    if (kind === 'f1') {
-      // Pointy cat ears smiling
-      return '<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">' +
-        '<polygon points="18,34 26,12 40,28" fill="#fed7aa" stroke="#9a3412" stroke-width="3.5" stroke-linejoin="round"/>' +
-        '<polygon points="72,34 64,12 50,28" fill="#fed7aa" stroke="#9a3412" stroke-width="3.5" stroke-linejoin="round"/>' +
-        '<circle cx="45" cy="48" r="28" fill="#ffedd5" stroke="#9a3412" stroke-width="4"/>' +
-        '<circle cx="35" cy="44" r="3.5" fill="#431407"/><circle cx="55" cy="44" r="3.5" fill="#431407"/>' +
-        '<path d="M35 58 Q45 66 55 58" fill="none" stroke="#431407" stroke-width="3" stroke-linecap="round"/>' +
-        '</svg>';
-    }
-    if (kind === 'f2') {
-      // Round bear ears happy
-      return '<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">' +
-        '<circle cx="24" cy="24" r="11" fill="#fde68a" stroke="#854d0e" stroke-width="3.5"/>' +
-        '<circle cx="66" cy="24" r="11" fill="#fde68a" stroke="#854d0e" stroke-width="3.5"/>' +
-        '<circle cx="45" cy="48" r="28" fill="#fef3c7" stroke="#854d0e" stroke-width="4"/>' +
-        '<circle cx="35" cy="44" r="4" fill="#422006"/><circle cx="55" cy="44" r="4" fill="#422006"/>' +
-        '<ellipse cx="45" cy="57" rx="10" ry="7" fill="#ffffff"/>' +
-        '<circle cx="45" cy="54" r="3.5" fill="#422006"/>' +
-        '</svg>';
-    }
-    if (kind === 'f3') {
-      // Bunny long ears wink
-      return '<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">' +
-        '<ellipse cx="32" cy="18" rx="7" ry="15" fill="#fbcfe8" stroke="#9d174d" stroke-width="3"/>' +
-        '<ellipse cx="58" cy="18" rx="7" ry="15" fill="#fbcfe8" stroke="#9d174d" stroke-width="3"/>' +
-        '<circle cx="45" cy="50" r="26" fill="#fce7f3" stroke="#9d174d" stroke-width="4"/>' +
-        '<circle cx="35" cy="47" r="3.5" fill="#500724"/>' +
-        '<path d="M51 47 L59 47" stroke="#500724" stroke-width="3.5" stroke-linecap="round"/>' +
-        '<path d="M38 60 Q45 66 52 60" fill="none" stroke="#500724" stroke-width="3" stroke-linecap="round"/>' +
-        '</svg>';
-    }
-    // f4: Round frog eyes
-    return '<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">' +
-      '<circle cx="28" cy="28" r="10" fill="#bbf7d0" stroke="#166534" stroke-width="3.5"/>' +
-      '<circle cx="62" cy="28" r="10" fill="#bbf7d0" stroke="#166534" stroke-width="3.5"/>' +
-      '<circle cx="28" cy="28" r="4" fill="#14532d"/><circle cx="62" cy="28" r="4" fill="#14532d"/>' +
-      '<ellipse cx="45" cy="52" rx="30" ry="24" fill="#dcfce7" stroke="#166534" stroke-width="4"/>' +
-      '<path d="M32 54 Q45 66 58 54" fill="none" stroke="#14532d" stroke-width="3.5" stroke-linecap="round"/>' +
-      '</svg>';
+  function imgTag(file, alt) {
+    return '<img src="assets/day07/' + file + '" alt="' + alt + '" draggable="false" />';
   }
 
-  function svgMoodFace(kind) {
-    if (kind === 'happy') {
-      return '<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">' +
-        '<circle cx="45" cy="45" r="30" fill="#fef08a" stroke="#854d0e" stroke-width="4"/>' +
-        '<circle cx="34" cy="39" r="4" fill="#422006"/><circle cx="56" cy="39" r="4" fill="#422006"/>' +
-        '<path d="M30 52 Q45 68 60 52" fill="none" stroke="#422006" stroke-width="4" stroke-linecap="round"/>' +
-        '</svg>';
-    }
-    if (kind === 'sad') {
-      return '<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">' +
-        '<circle cx="45" cy="45" r="30" fill="#bae6fd" stroke="#075985" stroke-width="4"/>' +
-        '<circle cx="34" cy="39" r="4" fill="#082f49"/><circle cx="56" cy="39" r="4" fill="#082f49"/>' +
-        '<path d="M30 62 Q45 48 60 62" fill="none" stroke="#082f49" stroke-width="4" stroke-linecap="round"/>' +
-        '<circle cx="30" cy="49" r="3.5" fill="#0284c7"/>' +
-        '</svg>';
-    }
-    if (kind === 'flower') {
-      return '<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">' +
-        '<circle cx="45" cy="45" r="30" fill="#fbcfe8" stroke="#9d174d" stroke-width="4"/>' +
-        '<circle cx="64" cy="22" r="9" fill="#facc15" stroke="#9d174d" stroke-width="2.5"/>' +
-        '<circle cx="34" cy="40" r="4" fill="#500724"/><circle cx="56" cy="40" r="4" fill="#500724"/>' +
-        '<rect x="33" y="54" width="24" height="10" rx="5" fill="#ffffff" stroke="#500724" stroke-width="2.5"/>' +
-        '</svg>';
-    }
-    // surprise
-    return '<svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">' +
-      '<circle cx="45" cy="45" r="30" fill="#e9d5ff" stroke="#6b21a8" stroke-width="4"/>' +
-      '<circle cx="34" cy="38" r="4" fill="#3b0764"/><circle cx="56" cy="38" r="4" fill="#3b0764"/>' +
-      '<circle cx="45" cy="58" r="8" fill="#ffffff" stroke="#3b0764" stroke-width="3"/>' +
-      '</svg>';
-  }
-
-  function svgIconSeq(fn, seq) {
-    var step = 54;
-    var pad = 18;
-    var viewW = Math.max(460, seq.length * step + pad * 2);
-    var startX = (viewW - seq.length * step) / 2;
-    var html = '<svg viewBox="0 0 ' + viewW + ' 82" xmlns="http://www.w3.org/2000/svg">';
-    html += '<rect x="6" y="6" width="' + (viewW - 12) + '" height="70" rx="18" fill="#fffaf0" stroke="#e6d5b8" stroke-width="3"/>';
+  function buildPigSeq(seq) {
+    var map = {
+      'left-patch': { file: 'pig-left-patch.png', alt: '左眼罩小豬' },
+      'white-eyes': { file: 'pig-white-eyes.png', alt: '白眼小豬' },
+      'normal': { file: 'pig-normal.png', alt: '黑眼小豬' },
+      'right-patch': { file: 'pig-right-patch.png', alt: '右眼罩小豬' }
+    };
+    var html = '<div class="day07-seq-strip is-pink">';
     for (var i = 0; i < seq.length; i++) {
-      var x = startX + i * step;
-      if (seq[i] === '?') {
-        html += '<rect x="' + (x + 4) + '" y="18" width="46" height="46" rx="12" fill="#ffebc7" stroke="#d97b00" stroke-width="3.5" stroke-dasharray="5 3"/>';
-        html += '<text x="' + (x + 27) + '" y="50" text-anchor="middle" font-size="28" font-weight="900" fill="#d97b00">?</text>';
+      var k = seq[i];
+      if (k === '?') {
+        html += '<div class="day07-seq-item"><span class="day07-q-badge">?</span></div>';
       } else {
-        html += '<g transform="translate(' + (x + 2) + ',16) scale(0.55)">' + fn(seq[i]).replace(/<\/?svg[^>]*>/g, '') + '</g>';
+        html += '<div class="day07-seq-item">' + imgTag(map[k].file, map[k].alt) + '</div>';
       }
     }
-    html += '</svg>';
+    html += '<span class="day07-dots">⋯</span></div>';
     return html;
   }
 
-  function svgSushiLegend() {
-    var items = [
-      { n: '1', label: '玉子燒', color: '#fde047', stripe: '#3c3228' },
-      { n: '2', label: '鮭魚', color: '#fb923c', stripe: '#fff7ed' },
-      { n: '3', label: '鮪魚', color: '#f87171', stripe: '#fecaca' },
-      { n: '4', label: '鮮蝦', color: '#fda4af', stripe: '#dc2626' },
-      { n: '5', label: '海苔捲', color: '#1f2937', stripe: '#fb923c' }
-    ];
-    var html = '<svg viewBox="0 0 540 165" xmlns="http://www.w3.org/2000/svg">';
-    html += '<rect x="6" y="6" width="528" height="153" rx="20" fill="#fffaf0" stroke="#e6d5b8" stroke-width="3"/>';
-    // Top row: Legend 1-5
-    for (var i = 0; i < items.length; i++) {
-      var x = 22 + i * 102;
-      html += '<rect x="' + x + '" y="16" width="90" height="62" rx="14" fill="#ffffff" stroke="#d9cbb1" stroke-width="2.5"/>';
-      html += '<rect x="' + (x + 8) + '" y="24" width="26" height="26" rx="7" fill="#1f2937"/>';
-      html += '<text x="' + (x + 21) + '" y="44" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff">' + items[i].n + '</text>';
-      html += '<ellipse cx="' + (x + 62) + '" cy="38" rx="18" ry="11" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>';
-      html += '<ellipse cx="' + (x + 62) + '" cy="34" rx="16" ry="8" fill="' + items[i].color + '" stroke="#3c3228" stroke-width="1.8"/>';
-      html += '<text x="' + (x + 45) + '" y="68" text-anchor="middle" font-size="13" font-weight="800" fill="#574838">' + items[i].label + '</text>';
-    }
-    // Bottom conveyor strip matching verified order A=5, B=1, C=2, D=4, E=3
-    html += '<rect x="18" y="92" width="504" height="54" rx="27" fill="#e5e7eb" stroke="#9ca3af" stroke-width="3"/>';
-    var belt = [
-      { t: '5', lbl: 'A=5', hi: '#dcfce7', bd: '#2ea44f' },
-      { t: '1', lbl: 'B=?', hi: '#fef08a', bd: '#ea580c' },
-      { t: '2', lbl: 'C=?', hi: '#fef08a', bd: '#ea580c' },
-      { t: '3', lbl: 'E=?', hi: '#fef08a', bd: '#ea580c' },
-      { t: '4', lbl: 'D=?', hi: '#fef08a', bd: '#ea580c' }
-    ];
-    for (var j = 0; j < belt.length; j++) {
-      var bx = 38 + j * 98;
-      html += '<rect x="' + bx + '" y="102" width="76" height="34" rx="10" fill="' + belt[j].hi + '" stroke="' + belt[j].bd + '" stroke-width="3"/>';
-      html += '<text x="' + (bx + 38) + '" y="125" text-anchor="middle" font-size="18" font-weight="900" fill="#1f2937">' + belt[j].lbl + '</text>';
-      if (j < belt.length - 1) {
-        html += '<text x="' + (bx + 87) + '" y="126" text-anchor="middle" font-size="18" font-weight="900" fill="#4b5563">→</text>';
+  function buildFaceSeq(seq) {
+    var map = {
+      'sad': { file: 'face-sad.png', alt: '難過臉' },
+      'bow': { file: 'face-bow.png', alt: '蝴蝶結笑臉' },
+      'flower': { file: 'face-flower.png', alt: '小花笑臉' },
+      'smile': { file: 'face-smile.png', alt: '微笑臉' }
+    };
+    var html = '<div class="day07-seq-strip is-yellow is-dense">';
+    for (var i = 0; i < seq.length; i++) {
+      var k = seq[i];
+      if (k === '?') {
+        html += '<div class="day07-seq-item"><span class="day07-q-badge">?</span></div>';
+      } else {
+        html += '<div class="day07-seq-item">' + imgTag(map[k].file, map[k].alt) + '</div>';
       }
     }
-    html += '</svg>';
+    html += '<span class="day07-dots">⋯</span></div>';
     return html;
   }
 
-  function svgFruitLine(target) {
-    var seq = ['🍎', '🍌', '🍍', '🍎', '🍎', '🍌', '🍍', '🍎', '🍎', 'A', '🍍', '🍎', 'B', '🍌', '🍍', '🍎', 'C', '🍌', '🍍'];
-    var step = 28;
-    var viewW = 560;
-    var startX = (viewW - seq.length * step) / 2;
-    var html = '<svg viewBox="0 0 ' + viewW + ' 92" xmlns="http://www.w3.org/2000/svg">';
-    html += '<rect x="6" y="8" width="' + (viewW - 12) + '" height="76" rx="18" fill="#fffaf0" stroke="#e6d5b8" stroke-width="3"/>';
+  function buildSushiScene() {
+    var rows = [
+      { n: '4', file: 'sushi-4.png', alt: '鮮蝦壽司' },
+      { n: '1', file: 'sushi-1.png', alt: '鮭魚壽司' },
+      { n: '5', file: 'sushi-5.png', alt: '白身魚壽司' },
+      { n: '2', file: 'sushi-2.png', alt: '炙燒壽司' },
+      { n: '3', file: 'sushi-3.png', alt: '玉子燒壽司' }
+    ];
+    var html = '<div class="day07-sushi-scene">';
+    html += '<img class="day07-sushi-belt" src="assets/day07/sushi-belt.png" alt="迴轉壽司輸送帶" draggable="false" />';
+    html += '<div class="day07-sushi-legend">';
+    for (var i = 0; i < rows.length; i++) {
+      html += '<div class="day07-sushi-row">' +
+        '<span class="day07-sushi-num">' + rows[i].n + '</span>' +
+        imgTag(rows[i].file, rows[i].alt) +
+        '</div>';
+    }
+    html += '</div></div>';
+    return html;
+  }
+
+  function buildFruitLine(target) {
+    var seq = [
+      'apple', 'banana', 'pineapple',
+      'apple', 'apple', 'banana', 'pineapple',
+      'apple', 'apple', 'A', 'pineapple',
+      'apple', 'B', 'banana', 'pineapple',
+      'apple', 'C', 'banana', 'pineapple'
+    ];
+    var map = {
+      'apple': { file: 'fruit-apple.png', alt: '蘋果' },
+      'banana': { file: 'fruit-banana.png', alt: '香蕉' },
+      'pineapple': { file: 'fruit-pineapple.png', alt: '鳳梨' }
+    };
+    var html = '<div class="day07-fruit-scene">';
+    html += '<div class="day07-seq-strip is-fruit">';
     for (var i = 0; i < seq.length; i++) {
-      var x = startX + i * step + step / 2;
-      var ch = seq[i];
-      if (ch === 'A' || ch === 'B' || ch === 'C') {
-        var isTarget = ch === target;
-        html += '<circle cx="' + x + '" cy="46" r="14" fill="' + (isTarget ? '#fef08a' : '#e0f2fe') + '" stroke="' + (isTarget ? '#ea580c' : '#2563eb') + '" stroke-width="3"/>';
-        html += '<text x="' + x + '" y="52" text-anchor="middle" font-size="16" font-weight="900" fill="#1f2937">' + ch + '</text>';
+      var k = seq[i];
+      if (k === 'A' || k === 'B' || k === 'C') {
+        var cls = 'day07-fruit-badge' + (k === target ? ' is-target' : '');
+        html += '<div class="day07-seq-item"><span class="' + cls + '">' + k + '</span></div>';
       } else {
-        html += '<text x="' + x + '" y="54" text-anchor="middle" font-size="22">' + ch + '</text>';
+        html += '<div class="day07-seq-item">' + imgTag(map[k].file, map[k].alt) + '</div>';
       }
     }
-    html += '<text x="280" y="76" text-anchor="middle" font-size="14" font-weight="800" fill="#6e5c49">A ＝ 🍌  ｜  ' + target + ' ＝ ?</text>';
-    html += '</svg>';
+    html += '<span class="day07-dots">⋯</span></div>';
+    html += '<div class="day07-fruit-example">' +
+      '<span>A ＝</span>' + imgTag('fruit-banana.png', '香蕉') +
+      '<span class="day07-fruit-sep">｜</span>' +
+      '<span>' + target + ' ＝ ？</span>' +
+      '</div>';
+    html += '</div>';
     return html;
   }
 
@@ -306,35 +246,35 @@
         questions: [
           {
             id: 'p2-q1', type: 'choice', mark: '✓',
-            prompt: '? 是哪隻可愛動物？打 ✓',
-            speakText: '看動物臉的重複順序，問號是哪一隻？',
-            sceneSvg: svgIconSeq(svgAnimalFace, ['f1', 'f2', 'f3', 'f4', 'f1', '?', 'f3', 'f4']),
-            answer: 'f2',
+            prompt: '？ 是哪隻小豬？打 ✓',
+            speakText: '看小豬排隊的順序，問號是哪一隻小豬？',
+            sceneSvg: buildPigSeq(['left-patch', 'white-eyes', 'normal', 'left-patch', 'white-eyes', 'normal', '?', 'white-eyes', 'normal', 'left-patch']),
+            answer: 'left-patch',
             options: [
-              { id: 'f1', svg: svgAnimalFace('f1') },
-              { id: 'f2', svg: svgAnimalFace('f2') },
-              { id: 'f3', svg: svgAnimalFace('f3') },
-              { id: 'f4', svg: svgAnimalFace('f4') }
+              { id: 'normal', svg: imgTag('pig-normal.png', '黑眼小豬') },
+              { id: 'white-eyes', svg: imgTag('pig-white-eyes.png', '白眼小豬') },
+              { id: 'left-patch', svg: imgTag('pig-left-patch.png', '左眼罩小豬') },
+              { id: 'right-patch', svg: imgTag('pig-right-patch.png', '右眼罩小豬') }
             ]
           },
           {
             id: 'p2-q2', type: 'choice', mark: '✓',
-            prompt: '? 是哪個表情？打 ✓',
-            speakText: '看開心、哭臉、小花臉的順序，問號是哪一個？',
-            sceneSvg: svgIconSeq(svgMoodFace, ['happy', 'sad', 'flower', 'happy', 'sad', 'flower', 'happy', '?', 'flower']),
-            answer: 'sad',
+            prompt: '？ 是哪個笑臉？打 ✓',
+            speakText: '看笑臉排隊的順序，問號是哪一個？',
+            sceneSvg: buildFaceSeq(['sad', 'bow', 'flower', 'smile', 'sad', 'bow', 'flower', 'smile', 'sad', '?', 'flower', 'smile', 'sad', 'bow']),
+            answer: 'bow',
             options: [
-              { id: 'happy', svg: svgMoodFace('happy') },
-              { id: 'sad', svg: svgMoodFace('sad') },
-              { id: 'flower', svg: svgMoodFace('flower') },
-              { id: 'surprise', svg: svgMoodFace('surprise') }
+              { id: 'sad', svg: imgTag('face-sad.png', '難過臉') },
+              { id: 'bow', svg: imgTag('face-bow.png', '蝴蝶結笑臉') },
+              { id: 'flower', svg: imgTag('face-flower.png', '小花笑臉') },
+              { id: 'smile', svg: imgTag('face-smile.png', '微笑臉') }
             ]
           },
           {
             id: 'p2-q3', type: 'seq-fill',
-            prompt: '🍣 迴轉壽司：A＝5，填好 B、C、D、E！',
-            speakText: '看壽司編號 1 到 5，填上 B、C、D、E 是幾號壽司。',
-            sceneSvg: svgSushiLegend(),
+            prompt: '迴轉壽司：A＝5，填上 B、C、D、E',
+            speakText: '看迴轉壽司輸送帶和旁邊的編號 1 到 5，填好 B、C、D、E 是幾號壽司。',
+            sceneSvg: buildSushiScene(),
             keypad: ['1', '2', '3', '4', '5'],
             items: [
               { text: 'A=5', accent: true },
@@ -346,26 +286,26 @@
           },
           {
             id: 'p2-q4', type: 'choice', mark: '✓',
-            prompt: '水果排隊：B 是哪個？打 ✓',
-            speakText: '看水果循環的順序，B 是什麼水果？',
-            sceneSvg: svgFruitLine('B'),
+            prompt: '水果排隊：B 是哪一個？打 ✓',
+            speakText: '看水果排隊的規律，A 是香蕉，請問 B 是什麼水果？',
+            sceneSvg: buildFruitLine('B'),
             answer: 'apple',
             options: [
-              { id: 'apple', text: '🍎', label: '蘋果' },
-              { id: 'banana', text: '🍌', label: '香蕉' },
-              { id: 'pineapple', text: '🍍', label: '鳳梨' }
+              { id: 'apple', svg: imgTag('fruit-apple.png', '蘋果') },
+              { id: 'pineapple', svg: imgTag('fruit-pineapple.png', '鳳梨') },
+              { id: 'banana', svg: imgTag('fruit-banana.png', '香蕉') }
             ]
           },
           {
             id: 'p2-q5', type: 'choice', mark: '✓',
-            prompt: '水果排隊：C 是哪個？打 ✓',
-            speakText: '再看一次水果循環的順序，C 是什麼水果？',
-            sceneSvg: svgFruitLine('C'),
+            prompt: '水果排隊：C 是哪一個？打 ✓',
+            speakText: '再看一次水果排隊的規律，請問 C 是什麼水果？',
+            sceneSvg: buildFruitLine('C'),
             answer: 'apple',
             options: [
-              { id: 'banana', text: '🍌', label: '香蕉' },
-              { id: 'apple', text: '🍎', label: '蘋果' },
-              { id: 'pineapple', text: '🍍', label: '鳳梨' }
+              { id: 'banana', svg: imgTag('fruit-banana.png', '香蕉') },
+              { id: 'apple', svg: imgTag('fruit-apple.png', '蘋果') },
+              { id: 'pineapple', svg: imgTag('fruit-pineapple.png', '鳳梨') }
             ]
           }
         ]

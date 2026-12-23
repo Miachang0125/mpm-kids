@@ -754,3 +754,708 @@ a {
     font-size: 18px;
   }
 }
+
+/* Image asset support & compact Unit 7 Page 2 layouts */
+.mini-svg-wrap img {
+  max-width: 100%;
+  max-height: 150px;
+  height: auto;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.opt-svg img {
+  max-width: 100%;
+  max-height: 82px;
+  height: auto;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.day07-seq-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 12px;
+}
+
+.day07-seq-strip.is-pink {
+  background: #fdeef2;
+  border: 2px solid #f4cad6;
+}
+
+.day07-seq-strip.is-yellow {
+  background: #fff7d6;
+  border: 2px solid #f0da8a;
+  gap: 2px;
+  padding: 6px 6px;
+}
+
+.day07-seq-strip.is-fruit {
+  background: #fdeef2;
+  border: 2px solid #f4cad6;
+  gap: 1.5px;
+  padding: 6px 5px;
+}
+
+.day07-seq-item {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day07-seq-item img {
+  width: 100%;
+  max-height: 36px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.day07-seq-strip.is-dense .day07-seq-item img {
+  max-height: 28px;
+}
+
+.day07-seq-strip.is-fruit .day07-seq-item img {
+  max-height: 26px;
+}
+
+.day07-q-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  border: 2px solid #4b5563;
+  color: #374151;
+  font-weight: 900;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.day07-dots {
+  font-size: 12px;
+  font-weight: 900;
+  color: #574838;
+  padding-left: 2px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.day07-fruit-scene {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.day07-fruit-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 2px solid #3c3228;
+  background: #ffffff;
+  color: #1f2937;
+  font-weight: 900;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.day07-fruit-badge.is-target {
+  background: #fef08a;
+  border-color: #ea580c;
+  color: #9a3412;
+  transform: scale(1.1);
+}
+
+.day07-fruit-example {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #fff8eb;
+  border: 2px solid #e6cfa6;
+  font-size: 13px;
+  font-weight: 900;
+  color: #3c3228;
+}
+
+.day07-fruit-example img {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.day07-fruit-sep {
+  color: #b59d78;
+}
+
+.day07-sushi-scene {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.day07-sushi-belt {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 320px;
+  max-height: 185px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.day07-sushi-legend {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  background: #ffffff;
+  border: 2px solid #6b7280;
+  border-radius: 10px;
+}
+
+.day07-sushi-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.day07-sushi-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: #1f2937;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.day07-sushi-row img {
+  height: 24px;
+  width: auto;
+  max-width: 44px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Compact Unit 8 Page 1 belt layout */
+.day08-belt-scene {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.day08-fruit-belt {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 310px;
+  max-height: 195px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 2px solid #d9d1c3;
+  background: #ffffff;
+}
+
+.day08-belt-example {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 10px;
+  background: #fff9e6;
+  border: 2px solid #f0c966;
+  border-radius: 12px;
+}
+
+.day08-ex-tag {
+  background: #4e4234;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 2px 9px;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+.day08-ex-pair {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 16px;
+  font-weight: 900;
+  color: #1f2937;
+}
+
+.day08-ex-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 2px solid #1f2937;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.day08-ex-pair img {
+  height: 30px;
+  width: auto;
+  max-width: 36px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Compact Unit 8 Page 2 layouts & seq-fill badge icons */
+.seq-chip-svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.seq-chip-svg img {
+  max-height: 38px;
+  width: auto;
+  max-width: 42px;
+  object-fit: contain;
+  display: block;
+}
+
+.day08-seq-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 12px;
+}
+
+.day08-seq-strip.is-yellow {
+  background: #fff4cf;
+  border: 2px solid #efd88e;
+}
+
+.day08-seq-strip.is-pink {
+  background: #fdeef2;
+  border: 2px solid #f4cad6;
+}
+
+.day08-seq-strip.is-green {
+  background: #def2e4;
+  border: 2px solid #add8ba;
+  gap: 2px;
+  padding: 6px 6px;
+}
+
+.day08-seq-strip.is-blue {
+  background: #dcf0fb;
+  border: 2px solid #a9d5f0;
+  gap: 2px;
+  padding: 6px 5px;
+}
+
+.day08-seq-item {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day08-seq-item img {
+  width: 100%;
+  max-height: 38px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.day08-seq-strip.is-dense .day08-seq-item img {
+  max-height: 28px;
+}
+
+.day08-q-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #3f3b38;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.day08-dots {
+  font-size: 11px;
+  font-weight: 900;
+  color: #574838;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.day08-example-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.day08-example-wrap .day08-seq-strip {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 4px 6px;
+  gap: 2px;
+  border-radius: 10px;
+}
+
+.day08-example-wrap .day08-seq-item img {
+  max-height: 24px;
+}
+
+.day08-example-wrap .day08-q-badge {
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+}
+
+.day08-example-arrow {
+  font-size: 16px;
+  font-weight: 900;
+  color: #4e4234;
+  flex-shrink: 0;
+}
+
+.day08-example-ans {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: #e7f8ec;
+  border: 2.5px solid #2ea44f;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.day08-example-ans img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.day08-example-check {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #1b7a36;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #ffffff;
+}
+
+.day08-house-row {
+  width: 100%;
+  max-height: 130px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+}
+
+/* Compact Unit 9 Page 2 layouts */
+.mini-box.is-example .mini-svg-wrap img {
+  max-height: 72px;
+}
+
+.day09-example-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 900;
+  color: #34291d;
+}
+
+.day09-example-range {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #ffedd5;
+  border: 2px solid #f59e0b;
+  color: #b45309;
+  font-size: 12px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.day09-example-wrap img {
+  max-height: 54px;
+  width: auto;
+  max-width: 100px;
+  object-fit: contain;
+  display: block;
+}
+
+.day09-example-arrow {
+  font-size: 16px;
+  font-weight: 900;
+  color: #4e4234;
+}
+
+.day09-example-ans {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: #e7f8ec;
+  border: 2px solid #2ea44f;
+  color: #1b7a36;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.day09-ladybug-img {
+  max-width: 100%;
+  max-height: 145px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+}
+
+.day09-grid-example {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.day09-grid-img {
+  max-height: 82px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.day09-finger-img {
+  max-height: 58px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Compact Unit 10 & Unit 11 layouts */
+.day10-example-wrap,
+.day11-example-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.day10-example-wrap img,
+.day11-example-wrap img {
+  max-height: 48px;
+  width: auto;
+  max-width: 78px;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+}
+
+.day10-ex-arrow,
+.day11-ex-arrow {
+  font-size: 16px;
+  font-weight: 900;
+  color: #4e4234;
+}
+
+.day10-ex-mark,
+.day11-ex-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border-radius: 10px;
+  background: #e7f8ec;
+  border: 2.5px solid #2ea44f;
+}
+
+.day10-ex-mark.is-cross,
+.day11-ex-mark.is-cross {
+  background: #ffefef;
+  border-color: #d94343;
+}
+
+.day10-ex-badge,
+.day11-ex-badge {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #1b7a36;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #ffffff;
+}
+
+.day10-ex-mark.is-cross .day10-ex-badge,
+.day11-ex-mark.is-cross .day11-ex-badge {
+  background: #c93838;
+}
+
+.day10-slant-grid {
+  max-width: 100%;
+  max-height: 145px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1.5px solid #d6d3d1;
+  display: block;
+}
+
+.day10-sil-target {
+  max-height: 92px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+}
+
+.day11-solid-target {
+  max-height: 92px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.day11-cut-img {
+  max-height: 64px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+}
+
+.day10-puz-img {
+  max-height: 48px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.day10-ex-strip-item,
+.day11-ex-strip-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+.day10-ex-strip-item img,
+.day11-ex-strip-item img {
+  max-height: 36px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.day10-ex-strip-item.is-ok,
+.day11-ex-strip-item.is-ok {
+  background: #e7f8ec;
+  border: 2px solid #2ea44f;
+  border-radius: 999px;
+}
+
+.day11-ex-flat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+.day11-ex-flat svg {
+  width: 34px;
+  height: 34px;
+}

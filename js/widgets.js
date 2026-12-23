@@ -730,7 +730,9 @@
         btn.className = 'seq-node blank';
         btn.setAttribute('data-blank-id', item.blankId);
         btn.setAttribute('aria-label', item.label || ('空格 ' + item.blankId));
-        if (item.label) {
+        if (item.badgeSvg) {
+          btn.innerHTML = '<span class="seq-node-svg">' + item.badgeSvg + '</span><span class="seq-node-val">?</span>';
+        } else if (item.label) {
           btn.innerHTML = '<span class="seq-node-label">' + item.label + '</span><span class="seq-node-val">?</span>';
         } else {
           btn.innerHTML = '<span class="seq-node-val">?</span>';

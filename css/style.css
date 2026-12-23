@@ -1916,3 +1916,892 @@ button {
     height: 12px;
   }
 }
+
+/* Image asset support & Unit 7 Page 2 visual layouts */
+.scene-svg-box img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.option-svg-box img {
+  max-width: 100%;
+  max-height: 176px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.option-svg-box.compact img {
+  max-height: 108px;
+}
+
+.mistake-mini-svgs img {
+  max-width: 82px;
+  max-height: 74px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.day07-seq-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 20px;
+}
+
+.day07-seq-strip.is-pink {
+  background: #fdeef2;
+  border: 2.5px solid #f4cad6;
+}
+
+.day07-seq-strip.is-yellow {
+  background: #fff7d6;
+  border: 2.5px solid #f0da8a;
+  gap: 4px;
+  padding: 10px 10px;
+}
+
+.day07-seq-strip.is-fruit {
+  background: #fdeef2;
+  border: 2.5px solid #f4cad6;
+  gap: 2px;
+  padding: 10px 8px;
+}
+
+.day07-seq-item {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day07-seq-item img {
+  width: 100%;
+  max-height: 60px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.day07-seq-strip.is-dense .day07-seq-item {
+  max-width: 50px;
+}
+
+.day07-seq-strip.is-dense .day07-seq-item img {
+  max-height: 50px;
+}
+
+.day07-seq-strip.is-fruit .day07-seq-item {
+  max-width: 40px;
+}
+
+.day07-seq-strip.is-fruit .day07-seq-item img {
+  max-height: 44px;
+}
+
+.day07-q-badge {
+  width: clamp(30px, 4.4vw, 48px);
+  height: clamp(30px, 4.4vw, 48px);
+  border-radius: 999px;
+  background: #e5e7eb;
+  border: 3px solid #4b5563;
+  color: #374151;
+  font-weight: 900;
+  font-size: clamp(18px, 2.8vw, 28px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.day07-seq-strip.is-dense .day07-q-badge {
+  width: clamp(26px, 3.8vw, 42px);
+  height: clamp(26px, 3.8vw, 42px);
+  font-size: clamp(16px, 2.3vw, 24px);
+}
+
+.day07-dots {
+  font-size: clamp(14px, 2.2vw, 22px);
+  font-weight: 900;
+  color: #574838;
+  padding-left: 2px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.day07-fruit-scene {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.day07-fruit-badge {
+  width: clamp(24px, 3.6vw, 36px);
+  height: clamp(24px, 3.6vw, 36px);
+  border-radius: 999px;
+  border: 2.5px solid #3c3228;
+  background: #ffffff;
+  color: #1f2937;
+  font-weight: 900;
+  font-size: clamp(13px, 2vw, 20px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.day07-fruit-badge.is-target {
+  background: #fef08a;
+  border-color: #ea580c;
+  color: #9a3412;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.25);
+  transform: scale(1.1);
+}
+
+.day07-fruit-example {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: #fff8eb;
+  border: 2.5px solid #e6cfa6;
+  font-size: 20px;
+  font-weight: 900;
+  color: #3c3228;
+}
+
+.day07-fruit-example img {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.day07-fruit-sep {
+  color: #b59d78;
+  font-weight: 700;
+}
+
+.day07-sushi-scene {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: nowrap;
+}
+
+.day07-sushi-belt {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 470px;
+  max-height: 290px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.day07-sushi-legend {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border: 2.5px solid #6b7280;
+  border-radius: 16px;
+}
+
+.day07-sushi-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.day07-sushi-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #1f2937;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.day07-sushi-row img {
+  height: 38px;
+  width: auto;
+  max-width: 72px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .day07-sushi-scene {
+    gap: 10px;
+  }
+  .day07-sushi-belt {
+    max-height: 220px;
+  }
+  .day07-sushi-legend {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .day07-sushi-row {
+    gap: 8px;
+  }
+  .day07-sushi-num {
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
+  }
+  .day07-sushi-row img {
+    height: 30px;
+    max-width: 56px;
+  }
+}
+
+/* Unit 8 Page 1: Drag-match fruit images & belt layout */
+.drag-slot img,
+.drag-chip img {
+  max-width: 64px;
+  max-height: 54px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.slot-val img {
+  max-width: 44px;
+  max-height: 40px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.day08-belt-scene {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+
+.day08-fruit-belt {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 460px;
+  max-height: 280px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 2px solid #d9d1c3;
+  background: #ffffff;
+}
+
+.day08-belt-example {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #fff9e6;
+  border: 2.5px solid #f0c966;
+  border-radius: 16px;
+}
+
+.day08-ex-tag {
+  background: #4e4234;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  padding: 3px 12px;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+.day08-ex-pair {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 900;
+  color: #1f2937;
+}
+
+.day08-ex-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 2.5px solid #1f2937;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.day08-ex-pair img {
+  height: 44px;
+  width: auto;
+  max-width: 52px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .day08-belt-scene {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .day08-belt-example {
+    flex-direction: row;
+    padding: 8px 14px;
+  }
+  .day08-fruit-belt {
+    max-height: 220px;
+  }
+}
+
+/* Unit 8 Page 2: Pattern strips, example banner & house seq-fill badges */
+.seq-node-svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seq-node-svg img {
+  max-height: 52px;
+  width: auto;
+  max-width: 56px;
+  object-fit: contain;
+  display: block;
+}
+
+.seq-node-svg svg {
+  width: 44px;
+  height: 44px;
+}
+
+.day08-seq-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 20px;
+}
+
+.day08-seq-strip.is-yellow {
+  background: #fff4cf;
+  border: 2.5px solid #efd88e;
+}
+
+.day08-seq-strip.is-pink {
+  background: #fdeef2;
+  border: 2.5px solid #f4cad6;
+}
+
+.day08-seq-strip.is-green {
+  background: #def2e4;
+  border: 2.5px solid #add8ba;
+  gap: 3px;
+  padding: 10px 8px;
+}
+
+.day08-seq-strip.is-blue {
+  background: #dcf0fb;
+  border: 2.5px solid #a9d5f0;
+  gap: 3px;
+  padding: 10px 8px;
+}
+
+.day08-seq-item {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day08-seq-item img {
+  width: 100%;
+  max-height: 58px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.day08-seq-strip.is-dense .day08-seq-item {
+  max-width: 46px;
+}
+
+.day08-seq-strip.is-dense .day08-seq-item img {
+  max-height: 48px;
+}
+
+.day08-q-badge {
+  width: clamp(26px, 4.2vw, 44px);
+  height: clamp(26px, 4.2vw, 44px);
+  border-radius: 999px;
+  background: #3f3b38;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: clamp(16px, 2.6vw, 26px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.day08-dots {
+  font-size: clamp(14px, 2.2vw, 22px);
+  font-weight: 900;
+  color: #574838;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.day08-example-wrap {
+  width: 100%;
+  max-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.day08-example-wrap .day08-seq-strip {
+  width: auto;
+  flex: 1 1 auto;
+  max-width: 520px;
+  padding: 6px 10px;
+  gap: 3px;
+  border-radius: 14px;
+}
+
+.day08-example-wrap .day08-seq-item {
+  max-width: 38px;
+}
+
+.day08-example-wrap .day08-seq-item img {
+  max-height: 36px;
+}
+
+.day08-example-wrap .day08-q-badge {
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+}
+
+.day08-example-arrow {
+  font-size: 24px;
+  font-weight: 900;
+  color: #4e4234;
+  flex-shrink: 0;
+}
+
+.day08-example-ans {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  background: #e7f8ec;
+  border: 3px solid #2ea44f;
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+.day08-example-ans img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.day08-example-check {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #1b7a36;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+}
+
+.day08-house-row {
+  width: 100%;
+  max-width: 780px;
+  max-height: 190px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  display: block;
+}
+
+/* Unit 9 Page 2: Numpad illustrations, example bars, ladybug scene & 3x3 grid finger match */
+.numpad-figure img {
+  max-width: 100%;
+  max-height: 240px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 14px;
+}
+
+@media (min-width: 820px) {
+  .numpad-layout:has(.numpad-figure) .numpad-figure img {
+    max-height: 290px;
+  }
+}
+
+.day09-example-wrap {
+  width: 100%;
+  max-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 900;
+  color: #34291d;
+}
+
+.day09-example-range {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #ffedd5;
+  border: 2px solid #f59e0b;
+  color: #b45309;
+  font-size: 18px;
+  font-weight: 900;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.day09-example-wrap img {
+  max-height: 72px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  display: block;
+}
+
+.day09-example-arrow {
+  font-size: 24px;
+  font-weight: 900;
+  color: #4e4234;
+  flex-shrink: 0;
+}
+
+.day09-example-ans {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  background: #e7f8ec;
+  border: 3px solid #2ea44f;
+  color: #1b7a36;
+  font-size: 22px;
+  font-weight: 900;
+  flex-shrink: 0;
+  line-height: 1.1;
+}
+
+.day09-ladybug-img {
+  max-width: 100%;
+  max-height: 220px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  display: block;
+}
+
+.day09-grid-example {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.day09-grid-example img.day09-grid-img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  display: block;
+}
+
+.day09-grid-example img.day09-finger-img {
+  height: 76px;
+  width: auto;
+  max-width: 112px;
+  object-fit: contain;
+  display: block;
+}
+
+.drag-slot img.day09-grid-img {
+  max-width: 118px;
+  max-height: 118px;
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  display: block;
+}
+
+.drag-chip img.day09-finger-img {
+  max-width: 92px;
+  max-height: 68px;
+  height: 64px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.slot-val img.day09-finger-img {
+  max-width: 60px;
+  max-height: 44px;
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Unit 10 & Unit 11 colorful asset layouts */
+.options-grid.cols-5 .option-svg-box img {
+  max-height: 120px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.day10-example-wrap,
+.day11-example-wrap {
+  width: 100%;
+  max-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.day10-example-wrap img,
+.day11-example-wrap img {
+  max-height: 66px;
+  width: auto;
+  max-width: 100px;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+
+.day10-ex-arrow,
+.day11-ex-arrow {
+  font-size: 22px;
+  font-weight: 900;
+  color: #4e4234;
+  flex-shrink: 0;
+}
+
+.day10-ex-mark,
+.day11-ex-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 12px;
+  background: #e7f8ec;
+  border: 3px solid #2ea44f;
+  flex-shrink: 0;
+}
+
+.day10-ex-mark.is-cross,
+.day11-ex-mark.is-cross {
+  background: #ffefef;
+  border-color: #d94343;
+}
+
+.day10-ex-mark img,
+.day11-ex-mark img {
+  max-height: 52px;
+}
+
+.day10-ex-badge,
+.day11-ex-badge {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #1b7a36;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+}
+
+.day10-ex-mark.is-cross .day10-ex-badge,
+.day11-ex-mark.is-cross .day11-ex-badge {
+  background: #c93838;
+}
+
+.day10-slant-grid {
+  max-width: 100%;
+  max-height: 220px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 2px solid #d6d3d1;
+  display: block;
+}
+
+.day10-sil-target {
+  max-height: 120px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+}
+
+.day11-solid-target {
+  max-height: 130px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.day11-cut-img {
+  max-width: 82px;
+  max-height: 76px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+
+.drag-slot img.day11-cut-img {
+  max-width: 96px;
+  max-height: 82px;
+}
+
+.drag-chip img.day11-cut-img {
+  max-width: 78px;
+  max-height: 72px;
+}
+
+.day10-puz-img {
+  max-width: 86px;
+  max-height: 62px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.day10-ex-strip-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.day10-ex-strip-item img,
+.day11-ex-strip-item img {
+  max-height: 46px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.day10-ex-strip-item.is-ok,
+.day11-ex-strip-item.is-ok {
+  background: #e7f8ec;
+  border: 3px solid #2ea44f;
+  border-radius: 999px;
+}
+
+.day11-ex-strip-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+.day11-ex-flat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.day11-ex-flat svg {
+  width: 44px;
+  height: 44px;
+}
