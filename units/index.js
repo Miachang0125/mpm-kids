@@ -77,6 +77,16 @@
       id: 'practice-11',
       category: 'practice',
       file: 'units/practice-11.js'
+    },
+    {
+      id: 'practice-12',
+      category: 'practice',
+      file: 'units/practice-12.js'
+    },
+    {
+      id: 'practice-13',
+      category: 'practice',
+      file: 'units/practice-13.js'
     }
   ];
 })();

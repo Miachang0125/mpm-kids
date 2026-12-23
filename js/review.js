@@ -17,7 +17,9 @@
     'practice-08': ['練習卷/單元8.1.jpeg', '練習卷/單元8.2.jpeg'],
     'practice-09': ['練習卷/單元9.1.jpeg', '練習卷/單元9.2.jpeg'],
     'practice-10': ['練習卷/單元10.1.jpeg', '練習卷/單元10.2.jpeg'],
-    'practice-11': ['練習卷/單元11.1.jpeg', '練習卷/單元11.2.peg.jpeg']
+    'practice-11': ['練習卷/單元11.1.jpeg', '練習卷/單元11.2.peg.jpeg'],
+    'practice-12': ['練習卷/單元12.1.jpeg', '練習卷/單元12.2jpeg.jpeg'],
+    'practice-13': ['練習卷/單元13.1.jpeg', '練習卷/單元13.2.jpeg']
   };
 
   var TYPE_LABELS = {
@@ -27,7 +29,8 @@
     'numpad': '數字鍵盤',
     'seq-fill': '數列填空',
     'drag-match': '拖曳配對',
-    'dpad': '方向鍵'
+    'dpad': '方向鍵',
+    'dot-grid': '點陣連線'
   };
 
   var viewState = {
@@ -246,7 +249,7 @@
           optEl.appendChild(l);
         }
         var pill = document.createElement('span');
-        pill.className = 'ans-pill';
+        pill.className = 'ans-pill' + (ansMark === '✗' ? ' cross' : '');
         pill.textContent = '標準答案：' + ansMark;
         optEl.appendChild(pill);
         dGrid.appendChild(optEl);
@@ -376,6 +379,60 @@
       dBar.className = 'ans-banner';
       dBar.textContent = '✓ 起點 (' + (q.start ? q.start.x + ',' + q.start.y : '') + ') → 終點 (' + (q.goal ? q.goal.x + ',' + q.goal.y : '') + ')';
       card.appendChild(dBar);
+      return;
+    }
+
+    if (type === 'dot-grid') {
+      var row = document.createElement('div');
+      row.className = 'dot-review-row';
+      var size = q.size || 3;
+      (q.referenceGrids || []).forEach(function (ref, idx) {
+        if (idx > 0) {
+          var opPlus = document.createElement('span');
+          opPlus.className = 'dot-review-op';
+          opPlus.textContent = '+';
+          row.appendChild(opPlus);
+        }
+        var refBox = document.createElement('div');
+        refBox.className = 'dot-review-box';
+        refBox.innerHTML = window.MPMWidgets && window.MPMWidgets.buildDotGridSvg
+          ? window.MPMWidgets.buildDotGridSvg(size, ref.edges || [], {
+              viewSize: 150,
+              pad: size === 4 ? 20 : size === 3 ? 26 : 36,
+              bg: ref.bg || q.canvasBg || '#fffdf7',
+              border: ref.border || q.canvasBorder || '#64748b',
+              lineColor: ref.color || q.lineColor || '#2563eb',
+              strokeWidth: 5.5,
+              dotR: 4.5
+            })
+          : '';
+        row.appendChild(refBox);
+      });
+      var opEq = document.createElement('span');
+      opEq.className = 'dot-review-op';
+      opEq.textContent = (q.referenceGrids && q.referenceGrids.length > 1) ? '=' : '→';
+      row.appendChild(opEq);
+
+      var ansBox = document.createElement('div');
+      ansBox.className = 'dot-review-box is-answer';
+      ansBox.innerHTML = window.MPMWidgets && window.MPMWidgets.buildDotGridSvg
+        ? window.MPMWidgets.buildDotGridSvg(size, q.answerEdges || [], {
+            viewSize: 150,
+            pad: size === 4 ? 20 : size === 3 ? 26 : 36,
+            bg: '#eefcf2',
+            border: '#2ea44f',
+            lineColor: '#1f9d4c',
+            strokeWidth: 6,
+            dotR: 4.5
+          })
+        : '';
+      row.appendChild(ansBox);
+      card.appendChild(row);
+
+      var meta = document.createElement('div');
+      meta.className = 'keypad-meta';
+      meta.textContent = size + '×' + size + ' 點陣｜標準答案共 ' + (q.answerEdges || []).length + ' 條原子線段：' + (q.answerEdges || []).join(', ');
+      card.appendChild(meta);
     }
   }
 

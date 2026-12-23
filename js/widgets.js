@@ -17,7 +17,7 @@
     }
 
     var grid = document.createElement('div');
-    var countClass = q.options.length === 5 ? ' cols-5' : q.options.length === 4 ? ' cols-4' : q.options.length === 3 ? ' cols-3' : '';
+    var countClass = q.cols === 3 ? ' cols-3' : q.options.length === 6 ? ' cols-3' : q.options.length === 5 ? ' cols-5' : q.options.length === 4 ? ' cols-4' : q.options.length === 3 ? ' cols-3' : '';
     grid.className = 'options-grid' + countClass;
 
     q.options.forEach(function (opt) {
@@ -63,13 +63,13 @@
             solved = true;
             callbacks.onCorrect();
           } else {
-            callbacks.onInfo('答對 ' + doneCount + ' 個！再找另一個一樣的喔！');
+            callbacks.onInfo(q.multiInfoText || ('答對 ' + doneCount + ' 個！再找另一個一樣的喔！'));
           }
         } else {
           btn.classList.remove('is-wrong');
           void btn.offsetWidth;
           btn.classList.add('is-wrong');
-          callbacks.onWrong(isMulti ? '再仔細看看哪兩個一樣喔！' : '再試試看喔！');
+          callbacks.onWrong(q.wrongText || (isMulti ? '再仔細看看哪兩個一樣喔！' : '再試試看喔！'));
         }
       });
 
@@ -86,26 +86,40 @@
     var cards = {};
     var boxes = {};
     var markButtons = {};
+    var marks = q.marks || {};
+    var yesSym = marks.yes || '✓';
+    var noSym = marks.no || '✗';
+    var yesLabel = marks.yesLabel || '✓ 大';
+    var noLabel = marks.noLabel || '✗ 小';
+    var wrongMsg = marks.wrongMsg || '再想一下哪個大、哪個小喔！';
+    var keepCorrectOnWrong = q.options.length > 2;
+
+    if (q.sceneSvg) {
+      var scene = document.createElement('div');
+      scene.className = 'scene-svg-box';
+      scene.innerHTML = q.sceneSvg;
+      container.appendChild(scene);
+    }
 
     var grid = document.createElement('div');
-    grid.className = 'options-grid';
+    grid.className = 'options-grid' + (q.options.length === 3 ? ' cols-3' : '');
 
     function updateVisual(optId) {
       var sel = selections[optId] || null;
       var box = boxes[optId];
       box.className = 'worksheet-box';
-      if (sel === '✓') {
-        box.textContent = '✓';
+      if (sel === yesSym) {
+        box.textContent = yesSym;
         box.classList.add('stamped-check');
-      } else if (sel === '✗') {
-        box.textContent = '✗';
+      } else if (sel === noSym) {
+        box.textContent = noSym;
         box.classList.add('stamped-cross');
       } else {
         box.textContent = '';
       }
       var pair = markButtons[optId];
-      pair.check.classList.toggle('selected', sel === '✓');
-      pair.cross.classList.toggle('selected', sel === '✗');
+      pair.check.classList.toggle('selected', sel === yesSym);
+      pair.cross.classList.toggle('selected', sel === noSym);
     }
 
     function maybeEvaluate() {
@@ -136,14 +150,19 @@
       });
 
       var sameValues = ids.length === 2 && selections[ids[0]] === selections[ids[1]];
-      callbacks.onWrong(sameValues ? '一個打 ✓，一個打 ✗ 喔！' : '再想一下哪個大、哪個小喔！');
+      callbacks.onWrong(sameValues ? ('一個打 ' + yesSym + '，一個打 ' + noSym + ' 喔！') : wrongMsg);
 
       setTimeout(function () {
         if (solved) return;
         ids.forEach(function (id) {
+          var isRight = selections[id] === q.answers[id];
           cards[id].classList.remove('is-wrong');
-          selections[id] = null;
-          updateVisual(id);
+          if (!keepCorrectOnWrong || !isRight) {
+            selections[id] = null;
+            updateVisual(id);
+          } else {
+            cards[id].classList.add('is-correct');
+          }
         });
         evaluating = false;
       }, 720);
@@ -151,14 +170,21 @@
 
     q.options.forEach(function (opt) {
       var card = document.createElement('div');
-      card.className = 'dual-card';
+      card.className = 'dual-card' + (q.options.length > 2 ? ' compact' : '');
       card.setAttribute('data-option-id', opt.id);
       cards[opt.id] = card;
 
       var svgBox = document.createElement('div');
-      svgBox.className = 'option-svg-box';
+      svgBox.className = 'option-svg-box' + (q.options.length > 2 ? ' compact' : '');
       svgBox.innerHTML = opt.svg || '';
       card.appendChild(svgBox);
+
+      if (opt.label) {
+        var lbl = document.createElement('div');
+        lbl.className = 'option-label';
+        lbl.textContent = opt.label;
+        card.appendChild(lbl);
+      }
 
       var box = document.createElement('div');
       box.className = 'worksheet-box';
@@ -166,26 +192,27 @@
       card.appendChild(box);
 
       var row = document.createElement('div');
-      row.className = 'dual-btn-row';
+      row.className = 'dual-btn-row' + (q.options.length > 2 ? ' compact' : '');
 
       var checkBtn = document.createElement('button');
       checkBtn.type = 'button';
       checkBtn.className = 'mark-btn check-btn';
-      checkBtn.setAttribute('aria-label', (opt.label || opt.id) + ' 打勾');
-      checkBtn.textContent = '✓ 大';
+      checkBtn.setAttribute('aria-label', (opt.label || opt.id) + ' ' + yesLabel);
+      checkBtn.textContent = yesLabel;
 
       var crossBtn = document.createElement('button');
       crossBtn.type = 'button';
       crossBtn.className = 'mark-btn cross-btn';
-      crossBtn.setAttribute('aria-label', (opt.label || opt.id) + ' 打叉');
-      crossBtn.textContent = '✗ 小';
+      crossBtn.setAttribute('aria-label', (opt.label || opt.id) + ' ' + noLabel);
+      crossBtn.textContent = noLabel;
 
       markButtons[opt.id] = { check: checkBtn, cross: crossBtn };
 
       checkBtn.addEventListener('click', function () {
         if (solved || evaluating) return;
         window.MPMAudio.playTap();
-        selections[opt.id] = '✓';
+        selections[opt.id] = yesSym;
+        cards[opt.id].classList.remove('is-correct');
         updateVisual(opt.id);
         maybeEvaluate();
       });
@@ -193,7 +220,8 @@
       crossBtn.addEventListener('click', function () {
         if (solved || evaluating) return;
         window.MPMAudio.playTap();
-        selections[opt.id] = '✗';
+        selections[opt.id] = noSym;
+        cards[opt.id].classList.remove('is-correct');
         updateVisual(opt.id);
         maybeEvaluate();
       });
@@ -807,7 +835,365 @@
     container.appendChild(wrap);
   }
 
+  function gcdInt(a, b) {
+    a = Math.abs(a);
+    b = Math.abs(b);
+    while (b !== 0) {
+      var t = b;
+      b = a % b;
+      a = t;
+    }
+    return a || 1;
+  }
+
+  function canonicalEdge(a, b) {
+    return a < b ? (a + '-' + b) : (b + '-' + a);
+  }
+
+  function decomposeEdge(size, a, b) {
+    if (a === b) return [];
+    var ra = Math.floor(a / size);
+    var ca = a % size;
+    var rb = Math.floor(b / size);
+    var cb = b % size;
+    var dr = rb - ra;
+    var dc = cb - ca;
+    var g = gcdInt(dr, dc);
+    var sr = dr / g;
+    var sc = dc / g;
+    var out = [];
+    for (var k = 0; k < g; k++) {
+      var p1 = (ra + k * sr) * size + (ca + k * sc);
+      var p2 = (ra + (k + 1) * sr) * size + (ca + (k + 1) * sc);
+      out.push(canonicalEdge(p1, p2));
+    }
+    return out;
+  }
+
+  function normalizeEdgeList(size, edges) {
+    var set = {};
+    (edges || []).forEach(function (e) {
+      var parts = String(e).split('-');
+      if (parts.length !== 2) return;
+      var a = parseInt(parts[0], 10);
+      var b = parseInt(parts[1], 10);
+      if (isNaN(a) || isNaN(b) || a === b) return;
+      decomposeEdge(size, a, b).forEach(function (seg) {
+        set[seg] = true;
+      });
+    });
+    return Object.keys(set).sort();
+  }
+
+  function dotCoords(size, viewSize, pad) {
+    var step = size > 1 ? (viewSize - pad * 2) / (size - 1) : 0;
+    var pts = [];
+    for (var r = 0; r < size; r++) {
+      for (var c = 0; c < size; c++) {
+        pts.push({
+          idx: r * size + c,
+          x: pad + c * step,
+          y: pad + r * step
+        });
+      }
+    }
+    return pts;
+  }
+
+  function buildDotGridSvg(size, edges, opts) {
+    opts = opts || {};
+    var viewSize = opts.viewSize || 160;
+    var pad = opts.pad != null ? opts.pad : (size === 4 ? 22 : size === 3 ? 28 : 38);
+    var bg = opts.bg || '#ffffff';
+    var border = opts.border || '#cbd5e1';
+    var lineColor = opts.lineColor || '#1e293b';
+    var strokeW = opts.strokeWidth || 6;
+    var dotR = opts.dotR || (size === 4 ? 4.5 : 5.5);
+    var guideColor = opts.guideColor || 'rgba(148,163,184,0.28)';
+    var pts = dotCoords(size, viewSize, pad);
+    var norm = normalizeEdgeList(size, edges);
+
+    var svg = '<svg viewBox="0 0 ' + viewSize + ' ' + viewSize + '" xmlns="http://www.w3.org/2000/svg" role="img">';
+    svg += '<rect x="3" y="3" width="' + (viewSize - 6) + '" height="' + (viewSize - 6) + '" rx="16" fill="' + bg + '" stroke="' + border + '" stroke-width="3.5"/>';
+
+    if (opts.showGuides !== false) {
+      for (var r = 0; r < size; r++) {
+        var rowStart = pts[r * size];
+        var rowEnd = pts[r * size + size - 1];
+        svg += '<line x1="' + rowStart.x + '" y1="' + rowStart.y + '" x2="' + rowEnd.x + '" y2="' + rowEnd.y + '" stroke="' + guideColor + '" stroke-width="1.5" stroke-dasharray="4 4"/>';
+      }
+      for (var c = 0; c < size; c++) {
+        var colStart = pts[c];
+        var colEnd = pts[(size - 1) * size + c];
+        svg += '<line x1="' + colStart.x + '" y1="' + colStart.y + '" x2="' + colEnd.x + '" y2="' + colEnd.y + '" stroke="' + guideColor + '" stroke-width="1.5" stroke-dasharray="4 4"/>';
+      }
+    }
+
+    norm.forEach(function (edge) {
+      var parts = edge.split('-');
+      var p1 = pts[parseInt(parts[0], 10)];
+      var p2 = pts[parseInt(parts[1], 10)];
+      if (!p1 || !p2) return;
+      svg += '<line x1="' + p1.x + '" y1="' + p1.y + '" x2="' + p2.x + '" y2="' + p2.y + '" stroke="' + lineColor + '" stroke-width="' + strokeW + '" stroke-linecap="round"/>';
+    });
+
+    pts.forEach(function (p) {
+      svg += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + dotR + '" fill="#1e293b"/>';
+    });
+
+    svg += '</svg>';
+    return svg;
+  }
+
+  function renderDotGrid(container, q, callbacks) {
+    var size = q.size || 3;
+    var viewSize = 300;
+    var pad = size === 4 ? 38 : size === 3 ? 48 : 66;
+    var pts = dotCoords(size, viewSize, pad);
+    var targetEdges = normalizeEdgeList(size, q.answerEdges || []);
+    var drawn = {};
+    var selectedDot = null;
+    var solved = false;
+
+    var layout = document.createElement('div');
+    layout.className = 'dot-grid-layout' + ((q.referenceGrids && q.referenceGrids.length > 1) ? ' is-combine' : '');
+
+    // Reference side (1 grid for copy, 2 grids with '+' for combine)
+    var refWrap = document.createElement('div');
+    refWrap.className = 'dot-grid-ref-group';
+
+    (q.referenceGrids || []).forEach(function (ref, idx) {
+      if (idx > 0) {
+        var plus = document.createElement('div');
+        plus.className = 'dot-grid-op';
+        plus.textContent = '+';
+        refWrap.appendChild(plus);
+      }
+      var refCard = document.createElement('div');
+      refCard.className = 'dot-grid-ref-card';
+      refCard.innerHTML = buildDotGridSvg(size, ref.edges || [], {
+        viewSize: 180,
+        pad: size === 4 ? 24 : size === 3 ? 30 : 42,
+        bg: ref.bg || q.canvasBg || '#fffdf7',
+        border: ref.border || q.canvasBorder || '#64748b',
+        lineColor: ref.color || q.lineColor || '#2563eb',
+        strokeWidth: size === 4 ? 6 : 7,
+        dotR: size === 4 ? 4.8 : 5.8
+      });
+      refWrap.appendChild(refCard);
+    });
+
+    layout.appendChild(refWrap);
+
+    var eq = document.createElement('div');
+    eq.className = 'dot-grid-op is-arrow';
+    eq.textContent = (q.referenceGrids && q.referenceGrids.length > 1) ? '=' : '→';
+    layout.appendChild(eq);
+
+    // Interactive drawing side
+    var drawWrap = document.createElement('div');
+    drawWrap.className = 'dot-grid-canvas-wrap';
+
+    var svgNS = 'http://www.w3.org/2000/svg';
+    var svgEl = document.createElementNS(svgNS, 'svg');
+    svgEl.setAttribute('viewBox', '0 0 ' + viewSize + ' ' + viewSize);
+    svgEl.setAttribute('class', 'dot-grid-svg');
+    svgEl.setAttribute('role', 'group');
+    svgEl.setAttribute('aria-label', '點陣連線畫板');
+
+    var edgeLayer = document.createElementNS(svgNS, 'g');
+    var dotLayer = document.createElementNS(svgNS, 'g');
+
+    function redrawSvg(statusMode) {
+      while (svgEl.firstChild) svgEl.removeChild(svgEl.firstChild);
+      while (edgeLayer.firstChild) edgeLayer.removeChild(edgeLayer.firstChild);
+      while (dotLayer.firstChild) dotLayer.removeChild(dotLayer.firstChild);
+
+      var rect = document.createElementNS(svgNS, 'rect');
+      rect.setAttribute('x', '4');
+      rect.setAttribute('y', '4');
+      rect.setAttribute('width', String(viewSize - 8));
+      rect.setAttribute('height', String(viewSize - 8));
+      rect.setAttribute('rx', '22');
+      rect.setAttribute('fill', statusMode === 'correct' ? '#eefcf2' : '#ffffff');
+      rect.setAttribute('stroke', statusMode === 'correct' ? '#2ea44f' : statusMode === 'wrong' ? '#e5484d' : (q.canvasBorder || '#334155'));
+      rect.setAttribute('stroke-width', '5');
+      svgEl.appendChild(rect);
+
+      // Subtle helper grid lines
+      for (var r = 0; r < size; r++) {
+        var r1 = pts[r * size];
+        var r2 = pts[r * size + size - 1];
+        var hLine = document.createElementNS(svgNS, 'line');
+        hLine.setAttribute('x1', r1.x); hLine.setAttribute('y1', r1.y);
+        hLine.setAttribute('x2', r2.x); hLine.setAttribute('y2', r2.y);
+        hLine.setAttribute('stroke', 'rgba(148,163,184,0.32)');
+        hLine.setAttribute('stroke-width', '2');
+        hLine.setAttribute('stroke-dasharray', '6 6');
+        svgEl.appendChild(hLine);
+      }
+      for (var c = 0; c < size; c++) {
+        var c1 = pts[c];
+        var c2 = pts[(size - 1) * size + c];
+        var vLine = document.createElementNS(svgNS, 'line');
+        vLine.setAttribute('x1', c1.x); vLine.setAttribute('y1', c1.y);
+        vLine.setAttribute('x2', c2.x); vLine.setAttribute('y2', c2.y);
+        vLine.setAttribute('stroke', 'rgba(148,163,184,0.32)');
+        vLine.setAttribute('stroke-width', '2');
+        vLine.setAttribute('stroke-dasharray', '6 6');
+        svgEl.appendChild(vLine);
+      }
+
+      var lineColor = statusMode === 'correct' ? '#1f9d4c' : (q.lineColor || '#2563eb');
+      Object.keys(drawn).sort().forEach(function (edge) {
+        var parts = edge.split('-');
+        var p1 = pts[parseInt(parts[0], 10)];
+        var p2 = pts[parseInt(parts[1], 10)];
+        if (!p1 || !p2) return;
+
+        var visLine = document.createElementNS(svgNS, 'line');
+        visLine.setAttribute('x1', p1.x); visLine.setAttribute('y1', p1.y);
+        visLine.setAttribute('x2', p2.x); visLine.setAttribute('y2', p2.y);
+        visLine.setAttribute('stroke', lineColor);
+        visLine.setAttribute('stroke-width', size === 4 ? '9' : '10');
+        visLine.setAttribute('stroke-linecap', 'round');
+        edgeLayer.appendChild(visLine);
+
+        // Wide transparent tap target to erase a segment with one tap
+        var hitLine = document.createElementNS(svgNS, 'line');
+        hitLine.setAttribute('x1', p1.x); hitLine.setAttribute('y1', p1.y);
+        hitLine.setAttribute('x2', p2.x); hitLine.setAttribute('y2', p2.y);
+        hitLine.setAttribute('stroke', 'transparent');
+        hitLine.setAttribute('stroke-width', '24');
+        hitLine.setAttribute('stroke-linecap', 'round');
+        hitLine.style.cursor = 'pointer';
+        hitLine.addEventListener('click', function (ev) {
+          if (solved) return;
+          ev.stopPropagation();
+          window.MPMAudio.playTap();
+          delete drawn[edge];
+          selectedDot = null;
+          redrawSvg();
+        });
+        edgeLayer.appendChild(hitLine);
+      });
+
+      var hitR = size === 4 ? 27 : 31;
+      pts.forEach(function (p) {
+        var g = document.createElementNS(svgNS, 'g');
+        g.setAttribute('data-dot-idx', String(p.idx));
+        g.style.cursor = 'pointer';
+
+        if (selectedDot === p.idx) {
+          var ring = document.createElementNS(svgNS, 'circle');
+          ring.setAttribute('cx', p.x); ring.setAttribute('cy', p.y);
+          ring.setAttribute('r', String(size === 4 ? 19 : 22));
+          ring.setAttribute('fill', 'rgba(255,152,0,0.22)');
+          ring.setAttribute('stroke', '#f97316');
+          ring.setAttribute('stroke-width', '4');
+          g.appendChild(ring);
+        }
+
+        var dot = document.createElementNS(svgNS, 'circle');
+        dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
+        dot.setAttribute('r', String(selectedDot === p.idx ? (size === 4 ? 10 : 12) : (size === 4 ? 8 : 9.5)));
+        dot.setAttribute('fill', selectedDot === p.idx ? '#f97316' : '#1e293b');
+        g.appendChild(dot);
+
+        var hit = document.createElementNS(svgNS, 'circle');
+        hit.setAttribute('cx', p.x); hit.setAttribute('cy', p.y);
+        hit.setAttribute('r', String(hitR));
+        hit.setAttribute('fill', 'rgba(0,0,0,0)');
+        g.appendChild(hit);
+
+        g.addEventListener('click', function () {
+          if (solved) return;
+          window.MPMAudio.playTap();
+          if (selectedDot === null) {
+            selectedDot = p.idx;
+          } else if (selectedDot === p.idx) {
+            selectedDot = null;
+          } else {
+            var segs = decomposeEdge(size, selectedDot, p.idx);
+            var allDrawn = segs.length > 0 && segs.every(function (s) { return Boolean(drawn[s]); });
+            if (allDrawn) {
+              segs.forEach(function (s) { delete drawn[s]; });
+            } else {
+              segs.forEach(function (s) { drawn[s] = true; });
+            }
+            selectedDot = null;
+          }
+          redrawSvg();
+        });
+
+        dotLayer.appendChild(g);
+      });
+
+      svgEl.appendChild(edgeLayer);
+      svgEl.appendChild(dotLayer);
+    }
+
+    redrawSvg();
+    drawWrap.appendChild(svgEl);
+
+    var actions = document.createElement('div');
+    actions.className = 'dot-grid-actions';
+
+    var resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'dot-grid-btn is-reset';
+    resetBtn.textContent = '🔄 重畫';
+    resetBtn.addEventListener('click', function () {
+      if (solved) return;
+      window.MPMAudio.playTap();
+      drawn = {};
+      selectedDot = null;
+      svgEl.classList.remove('is-wrong');
+      redrawSvg();
+    });
+
+    var okBtn = document.createElement('button');
+    okBtn.type = 'button';
+    okBtn.className = 'dot-grid-btn is-ok';
+    okBtn.textContent = '✓ 好！';
+    okBtn.addEventListener('click', function () {
+      if (solved) return;
+      var currentEdges = Object.keys(drawn).sort();
+      var exact = currentEdges.length === targetEdges.length &&
+        currentEdges.every(function (e, i) { return e === targetEdges[i]; });
+
+      if (exact) {
+        solved = true;
+        selectedDot = null;
+        svgEl.classList.remove('is-wrong');
+        redrawSvg('correct');
+        callbacks.onCorrect();
+      } else {
+        svgEl.classList.remove('is-wrong');
+        void svgEl.offsetWidth;
+        svgEl.classList.add('is-wrong');
+        redrawSvg('wrong');
+        callbacks.onWrong(q.wrongHint || '再對照左邊看看喔！');
+        setTimeout(function () {
+          if (!solved) {
+            svgEl.classList.remove('is-wrong');
+            redrawSvg();
+          }
+        }, 650);
+      }
+    });
+
+    actions.appendChild(resetBtn);
+    actions.appendChild(okBtn);
+    drawWrap.appendChild(actions);
+
+    layout.appendChild(drawWrap);
+    container.appendChild(layout);
+  }
+
   window.MPMWidgets = {
+    buildDotGridSvg: buildDotGridSvg,
+    normalizeEdgeList: normalizeEdgeList,
     render: function (container, question, callbacks) {
       container.innerHTML = '';
       var type = question.type || 'choice';
@@ -823,6 +1209,8 @@
         renderDragMatch(container, question, callbacks);
       } else if (type === 'dpad') {
         renderDpad(container, question, callbacks);
+      } else if (type === 'dot-grid') {
+        renderDotGrid(container, question, callbacks);
       } else {
         renderChoice(container, question, callbacks);
       }

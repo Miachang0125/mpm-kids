@@ -1422,6 +1422,37 @@ a {
   display: block;
 }
 
+.day10-ex-strip {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.day10-ex-strip > div {
+  flex-shrink: 0;
+}
+
+.day10-ex-strip svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mini-box.is-example .day10-ex-strip img {
+  max-height: 54px;
+  width: auto;
+}
+
+.mini-box.is-example .day10-ex-strip svg {
+  max-height: 58px;
+  width: auto;
+}
+
 .day10-ex-strip-item,
 .day11-ex-strip-item {
   position: relative;
@@ -1458,4 +1489,69 @@ a {
 .day11-ex-flat svg {
   width: 34px;
   height: 34px;
+}
+
+/* Unit 12 & 13 review styles */
+.day12-puzzle-board {
+  max-height: 150px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.day12-piece-img,
+.day12-quad-img,
+.day12-scarecrow-tile {
+  max-height: 76px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.day12-animal-img,
+.day12-scarecrow-full {
+  max-height: 112px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.day12-jigsaw-svg {
+  max-width: 100%;
+  max-height: 220px;
+  width: auto;
+  height: auto;
+  display: block;
+}
+
+.dot-review-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.dot-review-box {
+  width: 104px;
+  flex-shrink: 0;
+}
+
+.dot-review-box.is-answer {
+  padding: 3px;
+  border-radius: 14px;
+  background: var(--ok-bg);
+}
+
+.dot-review-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dot-review-op {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--ink-soft);
 }

@@ -626,6 +626,8 @@ button {
   border: 3px solid #ddd3c0;
   border-radius: 22px;
   padding: 6px 14px;
+  overflow: hidden;
+  max-width: 100%;
 }
 
 .example-tag {
@@ -641,10 +643,13 @@ button {
 
 .example-svg-wrap {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  max-height: 88px;
+  min-height: 64px;
+  max-height: 92px;
+  overflow: hidden;
 }
 
 .example-svg-wrap svg {
@@ -2757,6 +2762,45 @@ button {
   display: block;
 }
 
+.day10-ex-strip {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.day10-ex-strip > div {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.day10-ex-strip svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.example-svg-wrap .day10-ex-strip {
+  max-height: 78px;
+  gap: 8px;
+}
+
+.example-svg-wrap .day10-ex-strip img {
+  max-height: 62px;
+  width: auto;
+  max-width: 96px;
+}
+
+.example-svg-wrap .day10-ex-strip svg {
+  max-height: 64px;
+  width: auto;
+}
+
 .day10-ex-strip-item {
   position: relative;
   display: inline-flex;
@@ -2804,4 +2848,243 @@ button {
 .day11-ex-flat svg {
   width: 44px;
   height: 44px;
+}
+
+/* Unit 12 & Unit 13 styles */
+.dual-card.compact {
+  padding: 10px 10px 12px;
+  gap: 6px;
+}
+
+.option-svg-box.compact {
+  height: 126px;
+}
+
+.option-svg-box.compact svg {
+  max-height: 126px;
+}
+
+.dual-btn-row.compact {
+  gap: 8px;
+}
+
+.dual-btn-row.compact .mark-btn {
+  min-height: 62px;
+  font-size: 19px;
+  padding: 4px 6px;
+  box-sizing: border-box;
+}
+
+.scene-svg-box {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.day12-puzzle-board {
+  max-width: 100%;
+  max-height: 220px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+}
+
+.day12-piece-img {
+  max-width: 100%;
+  max-height: 112px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.day12-animal-img {
+  max-height: 116px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.day12-quad-img {
+  max-height: 112px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+
+.day12-scarecrow-full {
+  max-height: 188px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+}
+
+.day12-scarecrow-tile {
+  max-height: 112px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+
+.day12-jigsaw-svg {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 820px) {
+  .options-grid.cols-3 {
+    gap: 12px;
+  }
+  .options-grid.cols-3 .option-card,
+  .options-grid.cols-3 .dual-card {
+    padding: 10px 8px 12px;
+    min-width: 0;
+  }
+  .seq-strip {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+}
+
+/* Widget: Dot-Grid */
+.dot-grid-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.dot-grid-ref-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.dot-grid-layout.is-combine .dot-grid-ref-group {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dot-grid-ref-card {
+  width: 192px;
+  max-width: 44vw;
+}
+
+.dot-grid-layout.is-combine .dot-grid-ref-card {
+  width: 162px;
+}
+
+.dot-grid-ref-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dot-grid-op {
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--ink-soft);
+  line-height: 1;
+  user-select: none;
+}
+
+.dot-grid-op.is-arrow {
+  font-size: 42px;
+  color: var(--primary-dark);
+}
+
+.dot-grid-canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.dot-grid-svg {
+  width: min(320px, 82vw);
+  height: auto;
+  display: block;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.dot-grid-svg.is-wrong {
+  animation: gentleShake 0.36s ease;
+}
+
+.dot-grid-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.dot-grid-btn {
+  min-width: 132px;
+  min-height: 60px;
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 3px solid var(--border);
+  background: #ffffff;
+  font-size: 24px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 5px 0 #ded0b4;
+  transition: transform 0.08s ease;
+}
+
+.dot-grid-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #ded0b4;
+}
+
+.dot-grid-btn.is-reset {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.dot-grid-btn.is-ok {
+  background: var(--success);
+  color: #ffffff;
+  border-color: var(--success-dark);
+  box-shadow: 0 5px 0 var(--success-dark);
+}
+
+@media (max-width: 780px) {
+  .dot-grid-layout {
+    gap: 12px;
+  }
+  .dot-grid-layout.is-combine .dot-grid-ref-group {
+    flex-direction: row;
+  }
+  .dot-grid-layout.is-combine .dot-grid-ref-card {
+    width: 148px;
+  }
+  .dot-grid-op.is-arrow {
+    transform: rotate(90deg);
+  }
+  .dot-grid-layout.is-combine .dot-grid-op.is-arrow {
+    transform: none;
+    width: 100%;
+    text-align: center;
+  }
 }
